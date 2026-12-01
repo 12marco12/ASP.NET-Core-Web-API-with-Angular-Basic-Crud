@@ -1,0 +1,16 @@
+name: Deploy with Self-Hosted Runner
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and start services with Docker Compose
+        run: docker compose up -d --build
